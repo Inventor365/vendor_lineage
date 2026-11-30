@@ -232,9 +232,11 @@ PRODUCT_PACKAGES += \
     WallpaperPicker2Overlay \
     WallpaperPicker2PixelOverlay
 
-# BuildFingerprint spoof to fix RCS/Wallet
-# Applies to all devices EXCEPT currently-supported Pixels (they don't need it)
-TARGET_ENABLE_FP_OVERRIDE ?= true
+# BuildFingerprint spoof (opt-in only). Disabled by default because a baked
+# Canary fingerprint expires in ~6 weeks and breaks Play Store certification
+# and DEVICE/STRONG integrity when Play Store reads Build.FINGERPRINT. Devices
+# keep their certified stock OEM fingerprint while PIF spoofs DroidGuard.
+TARGET_ENABLE_FP_OVERRIDE ?= false
 ifeq ($(TARGET_ENABLE_FP_OVERRIDE),true)
 ifeq ($(filter $(LINEAGE_BUILD), \
     cheetah panther lynx \
