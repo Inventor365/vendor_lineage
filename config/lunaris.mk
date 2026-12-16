@@ -202,16 +202,17 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.display.color.advanced.enabled=$(USE_ADVANCED_DISPLAY_COLOR) \
     persist.sys.udfps.custom=$(TARGET_CUSTOM_UDFPS)
 
-# Quick Switch (Launcher3)
+# Quick Switch (Launcher3 / Pixel Launcher) + ROM-native PixelLauncherEnhanced
 WITH_PIXEL_LAUNCHER ?= true
+PRODUCT_PACKAGES += \
+    ple-hook-runtime \
+    PixelLauncherEnhanced
+
 ifeq ($(WITH_GMS),true)
     ifeq ($(WITH_PIXEL_LAUNCHER),true)
         PRODUCT_SYSTEM_PROPERTIES += \
             persist.sys.default_launcher=0 \
             persist.sys.quickswitch_pixel_shipped=1
-        PRODUCT_PACKAGES += \
-            ple-hook-runtime \
-            PixelLauncherEnhanced
     else
         PRODUCT_SYSTEM_PROPERTIES += \
             persist.sys.default_launcher=0 \
@@ -221,6 +222,7 @@ else
     PRODUCT_SYSTEM_PROPERTIES += \
         persist.sys.default_launcher=0
 endif
+
 
 ifeq ($(SURFACE_FLINGER_BOOST),true)
 PRODUCT_PRODUCT_PROPERTIES += \
