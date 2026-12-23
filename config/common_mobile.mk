@@ -31,9 +31,6 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
 else
 PRODUCT_PACKAGES += \
     Launcher3QuickStep
-
-PRODUCT_DEXPREOPT_SPEED_APPS += \
-    Launcher3QuickStep
 endif
 
 PRODUCT_PACKAGES += \

@@ -122,8 +122,8 @@ ifeq ($(TARGET_OPTIMIZED_DEXOPT),true)
         dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6 \
         dalvik.vm.dex2oat-threads=6
 
-    PRODUCT_DEX_PREOPT_DEFAULT_FLAGS += \
-        --compiler-filter=speed-profile
+    # No --compiler-filter in PRODUCT_DEX_PREOPT_DEFAULT_FLAGS: it overrides
+    # PRODUCT_DEXPREOPT_SPEED_APPS and leaves SystemUI at verify.
 
     $(call add-product-dex-preopt-module-config,services,--compiler-filter=speed)
     $(call add-product-dex-preopt-module-config,wifi-service,--compiler-filter=speed)
