@@ -110,7 +110,7 @@ ifeq ($(TARGET_OPTIMIZED_DEXOPT),true)
         pm.dexopt.install-bulk-secondary=speed \
         pm.dexopt.install-bulk-downgraded=speed \
         pm.dexopt.install-bulk-secondary-downgraded=speed \
-        pm.dexopt.bg-dexopt=speed \
+        pm.dexopt.bg-dexopt=speed-profile \
         pm.dexopt.ab-ota=speed-profile \
         pm.dexopt.inactive=verify \
         pm.dexopt.cmdline=speed \
